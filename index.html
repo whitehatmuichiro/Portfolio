@@ -649,10 +649,10 @@ footer{
 (function(){
   const phrases = [
     'Computer Science (Cybersecurity) Student',
-    'TryHackMe: THM.F15SH 🔐',
-    'Python Developer 🐍',
-    '6 Languages · Lifelong Learner 🌏',
-    'Breaking things to build them better 🛡️'
+    'TryHackMe: THM.F15SH ',
+    'Python Developer ',
+    '6 Languages · Lifelong Learner ',
+    'Breaking things to build them better '
   ];
   const el = document.getElementById('typed');
   let pi=0, ci=0, deleting=false;
@@ -793,7 +793,7 @@ document.querySelectorAll('.tilt').forEach(card => {
     term.classList.add('open');
     document.body.style.overflow='hidden';
     setTimeout(()=>input.focus(), 50);
-    print('brandon@sec — unauthorized access detected… just kidding 😏', 'out');
+    print('brandon@sec — unauthorized access detected… just kidding ', 'out');
   }
   function shut(){
     term.classList.remove('open');
@@ -826,7 +826,7 @@ document.querySelectorAll('.tilt').forEach(card => {
     input.value='';
     if(!raw) return;
     print('guest@sec:~$ ' + raw, 'cmd');
-    if(raw==='sudo rm -rf /'){ print('Nice try. 😄 Permission denied — this portfolio is protected.', 'out'); return; }
+    if(raw==='sudo rm -rf /'){ print('Nice try.  Permission denied — this portfolio is protected.', 'out'); return; }
     (commands[raw] || (() => print(`bash: ${raw}: command not found — try "help"`, 'out')))();
   });
 
