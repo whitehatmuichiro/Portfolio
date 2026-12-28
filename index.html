@@ -336,6 +336,73 @@ footer{
 #toTop.show{ opacity:1; pointer-events:auto; }
 #toTop:hover{ transform:translateY(-4px); }
 
+/* ===== Attack Box ===== */
+.attack-launch{ text-align:center; background:var(--card); border:1px solid var(--card-border); border-radius:16px; padding:2rem 1.5rem; }
+.ab-score-line{ font-size:1.1rem; margin-bottom:1.2rem; }
+.ab-score-line b{ color:var(--accent); font-family:var(--mono); font-size:1.4rem; }
+.ab-vm{
+  position:fixed; inset:0; z-index:2800; background:rgba(2,0,3,.9);
+  display:none; align-items:center; justify-content:center; backdrop-filter:blur(6px);
+}
+.ab-vm.open{ display:flex; }
+.ab-window{
+  width:min(940px,94vw); height:min(660px,92vh);
+  background:#05070c; border:1px solid #22364d; border-radius:12px;
+  display:flex; flex-direction:column; overflow:hidden;
+  box-shadow:0 0 60px rgba(94,177,255,.15), 0 24px 70px rgba(0,0,0,.7);
+}
+.ab-titlebar{
+  display:flex; justify-content:space-between; align-items:center;
+  background:#0b1220; padding:.5rem .9rem; border-bottom:1px solid #16233a;
+  font-family:var(--mono); font-size:.78rem; color:#9fb4c7;
+}
+.ab-kali{ color:#5eb1ff; font-weight:600; }
+.ab-title-right{ display:flex; align-items:center; gap:.8rem; }
+.ab-netbadge{ color:#7ee787; font-size:.7rem; border:1px solid #1d3a2a; border-radius:10px; padding:.1rem .5rem; }
+.ab-close{ background:none; border:none; color:#9fb4c7; cursor:pointer; font-size:1rem; }
+.ab-close:hover{ color:#ff7b72; }
+.ab-tabs{ display:flex; gap:.35rem; background:#070c14; padding:.45rem .6rem; border-bottom:1px solid #131f2e; overflow-x:auto; }
+.ab-tab{
+  font-family:var(--mono); font-size:.76rem; padding:.35rem .85rem; white-space:nowrap;
+  border-radius:6px; background:#0d1626; color:#8fa5b8; border:1px solid #16233a; cursor:pointer;
+}
+.ab-tab.active{ background:#16233a; color:#5eb1ff; }
+.ab-body{ flex:1; position:relative; overflow:hidden; }
+.ab-pane{ position:absolute; inset:0; overflow:auto; padding:1rem; font-family:var(--mono); font-size:.8rem; display:none; }
+.ab-pane.active{ display:block; }
+.ab-bootpane{ background:#03060b; color:#7ee787; white-space:pre-wrap; line-height:1.5; }
+#abTermPane{ background:#03060b; display:none; padding:0; flex-direction:column; }
+#abTermPane.active{ display:flex; }
+#abTerm{ flex:1; overflow-y:auto; padding:1rem; color:#cde3f5; line-height:1.55; white-space:pre-wrap; word-break:break-word; }
+#abTerm .cmd-echo{ color:#5eb1ff; }
+#abTerm .ok{ color:#7ee787; }
+#abTerm .err{ color:#ff7b72; }
+#abTerm .warn{ color:#ffd479; }
+#abTerm .flagout{ color:#ffd479; font-weight:700; }
+.ab-input-row{ display:flex; gap:.5rem; padding:.65rem 1rem; border-top:1px solid #131f2e; }
+.ab-prompt{ color:#7ee787; white-space:nowrap; }
+#abInput{ flex:1; background:transparent; border:none; outline:none; color:#cde3f5; font-family:var(--mono); font-size:.8rem; }
+.ws-filter{ width:100%; background:#0a1220; border:1px solid #16233a; border-radius:6px; padding:.45rem .6rem; color:#cde3f5; font-family:var(--mono); margin-bottom:.6rem; }
+.ws-table{ width:100%; border-collapse:collapse; font-size:.72rem; }
+.ws-table th{ position:sticky; top:-1rem; background:#0d1626; color:#8fa5b8; text-align:left; padding:.3rem .4rem; z-index:2; }
+.ws-table td{ padding:.25rem .4rem; border-bottom:1px solid #0f1b2b; color:#b9cfe0; white-space:nowrap; }
+.ws-table tr{ cursor:pointer; }
+.ws-table tr:hover td{ background:#12203a; }
+.ws-detail{ margin-top:.8rem; background:#0a1220; border:1px solid #16233a; border-radius:8px; padding:.7rem; color:#9fd0ff; white-space:pre-wrap; min-height:80px; }
+.map-inner{ color:#b9cfe0; line-height:1.7; }
+.map-inner h4{ margin-bottom:.5rem; }
+.ab-note{ margin-bottom:.45rem; font-size:.78rem; color:#9fb4c7; }
+.ab-note code{ color:#ffd479; background:#0d1626; padding:.05rem .35rem; border-radius:4px; }
+.flagcard{ background:#0a1220; border:1px solid #16233a; border-radius:8px; padding:.8rem 1rem; margin-bottom:.6rem; color:#8fa5b8; }
+.flagcard.captured{ border-color:#7ee787; color:#cde3f5; }
+.flagcard .fc-name{ color:#5eb1ff; font-weight:600; }
+.flagcard .fc-flag{ color:#ffd479; }
+.ab-reset{ margin-top:1rem; background:#0d1626; border:1px solid #16233a; color:#ff7b72; font-family:var(--mono); font-size:.72rem; padding:.35rem .8rem; border-radius:6px; cursor:pointer; }
+@media (max-width:768px){
+  .ab-window{ width:98vw; height:94vh; }
+  .ab-pane{ font-size:.72rem; }
+}
+
 /* ===== Responsive ===== */
 @media (max-width:768px){
   nav{ padding:.8rem 1.2rem; }
@@ -373,6 +440,7 @@ footer{
     <li><a href="#achievements">Achievements</a></li>
     <li><a href="#leadership">Leadership</a></li>
     <li><a href="#learning">Learning</a></li>
+    <li><a href="#attackbox">Attack Box</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -543,6 +611,17 @@ footer{
   </div>
 </section>
 
+<!-- ===== Attack Box ===== -->
+<section id="attackbox" class="section alt-bg">
+  <h2>Attack Box</h2>
+  <p class="intro">Boot a simulated Kali-style machine right inside this page and attack a <strong>virtual network of 3 targets</strong> — scan ports, sniff packets, brute-force logins, crack hashes and capture all 3 flags.<br><strong>100% simulation:</strong> nothing here touches the real internet — every target, packet and password lives inside this page only.</p>
+  <div class="attack-launch reveal">
+    <div class="ab-score-line">🚩 Flags captured: <b id="abScore">0</b> / 3</div>
+    <button class="btn" id="abLaunch">⚡ Start Attack Box</button>
+    <p class="id-hint">zero packets leave your browser · just like TryHackMe, but simulated</p>
+  </div>
+</section>
+
 <!-- ===== Contact ===== -->
 <section id="contact" class="section">
   <h2>Connect With Me</h2>
@@ -582,6 +661,60 @@ footer{
   </div>
 </div>
 <div class="matrix-hint" id="matrixHint" style="display:none;">MATRIX MODE ACTIVE — press Esc to exit</div>
+
+<!-- ===== Attack Box VM ===== -->
+<div id="abVM" class="ab-vm">
+  <div class="ab-window">
+    <div class="ab-titlebar">
+      <span>🐉 <span class="ab-kali">kali-sim</span> — Brandon's Attack Box (simulated)</span>
+      <span class="ab-title-right">
+        <span class="ab-netbadge">● OFFLINE-SIM</span>
+        <button class="ab-close" id="abClose" aria-label="Close Attack Box">✕</button>
+      </span>
+    </div>
+    <div class="ab-tabs">
+      <button class="ab-tab active" data-pane="term">⌨️ Terminal</button>
+      <button class="ab-tab" data-pane="ws">🦈 Wireshark</button>
+      <button class="ab-tab" data-pane="map">🗺️ Network Map</button>
+      <button class="ab-tab" data-pane="flags">🚩 Flags</button>
+      <button class="ab-tab" data-pane="notes">📓 Notes</button>
+    </div>
+    <div class="ab-body">
+      <div class="ab-pane ab-bootpane" id="abBoot"></div>
+      <div class="ab-pane" id="abTermPane">
+        <div id="abTerm"></div>
+        <div class="ab-input-row" id="abInputRow">
+          <span class="ab-prompt" id="abPrompt">root@kali:~#</span>
+          <input id="abInput" autocomplete="off" spellcheck="false" placeholder="type 'help' to begin…">
+        </div>
+      </div>
+      <div class="ab-pane" id="abWsPane">
+        <input class="ws-filter" id="abWsFilter" placeholder="filter: ftp / ssh / tcp / dns / arp …">
+        <table class="ws-table">
+          <thead><tr><th>Time</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Info</th></tr></thead>
+          <tbody id="abWsBody"></tbody>
+        </table>
+        <div class="ws-detail" id="abWsDetail">Click a packet to inspect it…</div>
+      </div>
+      <div class="ab-pane" id="abMapPane"><div id="abMap" class="map-inner"></div></div>
+      <div class="ab-pane" id="abFlagsPane"><div id="abFlags" class="map-inner"></div></div>
+      <div class="ab-pane" id="abNotesPane">
+        <div class="map-inner">
+          <h4 style="color:#5eb1ff;margin-bottom:.6rem;">Mission briefing (SIM)</h4>
+          <p class="ab-note">A simulated /24 network sits at <b>10.10.10.0/24</b>. Your box is <b>10.10.10.99</b>.</p>
+          <p class="ab-note">1. Discover hosts: <code>nmap -sn 10.10.10.0/24</code></p>
+          <p class="ab-note">2. Scan a host: <code>nmap 10.10.10.3</code></p>
+          <p class="ab-note">3. FTP allows anonymous logins… <code>ftp 10.10.10.3</code></p>
+          <p class="ab-note">4. Some passwords are as weak as the username. Try: <code>hydra -l msfadmin -P rockyou.txt ssh://10.10.10.3</code></p>
+          <p class="ab-note">5. Found a hash? Crack it: <code>john hash.txt</code></p>
+          <p class="ab-note">6. The web server hides an admin page: <code>curl http://10.10.10.5</code> then <code>hydra -l admin -P rockyou.txt http://10.10.10.5/admin</code></p>
+          <p class="ab-note">Hidden files don't show with plain <code>ls</code>… try <code>ls -a</code>.</p>
+          <p class="ab-note">Capture a flag by reading it — it's submitted automatically. Check the 🚩 Flags tab anytime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ================= Particle network background ================= */
@@ -809,14 +942,15 @@ document.querySelectorAll('.tilt').forEach(card => {
   }
 
   const commands = {
-    help: () => print('Available: help, whoami, skills, achievements, contact, matrix, clear, exit', 'out'),
+    help: () => print('Available: help, whoami, skills, achievements, attackbox, contact, matrix, clear, exit', 'out'),
     whoami: () => print('Brandon — 18 y/o Computer Science (Cybersecurity) student @ QIU\nTryHackMe: THM.F15SH · Python dev · 6 languages · professional curious person', 'out'),
     skills: () => print('[+] Python 🐍  [+] Linux 🐧  [+] Git/GitHub 💻  [+] Networking 🌐  [+] Cybersecurity 🔐\n[+] AI & ML 🤖 — all verified on Coursera & TryHackMe', 'out'),
     achievements: () => print('🏆 Essay Writing Champion x2 (2024)\n🌍 Math / ML / Quantum Mechanics Semi-Finalist (2026)\n♟️ Chess tournaments 2023–2025 · 🏃 QIU Pharmacy Run 2026', 'out'),
     contact: () => print('GitHub:  github.com/whitehatmuichiro\nTryHackMe: tryhackme.com/p/THM.F15SH\nInstagram: scan the QR in the Contact section 📱', 'out'),
     clear: () => { body.innerHTML=''; },
     exit: () => shut(),
-    matrix: () => { shut(); startMatrix(); }
+    matrix: () => { shut(); startMatrix(); },
+    attackbox: () => { shut(); setTimeout(()=>{ if(window.AB) window.AB.open(); }, 200); }
   };
 
   input.addEventListener('keydown', e => {
@@ -852,7 +986,460 @@ document.querySelectorAll('.tilt').forEach(card => {
   document.addEventListener('keydown', e => { if(e.key==='Escape' && term.classList.contains('open')) shut(); });
 })();
 
-/* ================= Matrix rain mode ================= */
+/* ================= Attack Box (fully simulated) ================= */
+window.AB = (function(){
+  const vm = document.getElementById('abVM');
+  const bootEl = document.getElementById('abBoot');
+  const termPane = document.getElementById('abTermPane');
+  const term = document.getElementById('abTerm');
+  const input = document.getElementById('abInput');
+  const promptEl = document.getElementById('abPrompt');
+  const wsBody = document.getElementById('abWsBody');
+  const wsDetail = document.getElementById('abWsDetail');
+  const wsFilter = document.getElementById('abWsFilter');
+  const mapEl = document.getElementById('abMap');
+  const flagsEl = document.getElementById('abFlags');
+  const scoreEl = document.getElementById('abScore');
+  let isOpen=false, booted=false, busy=false, wsTimer=null;
+  let session=null, awaiting=null, pending={};
+  let discovered=new Set(), foundHash=false;
+
+  const FLAGS = {
+    flag1:{name:'Flag 1 — Anonymous FTP', val:'FLAG{4n0n_ftP_3asy_r1d3}'},
+    flag2:{name:'Flag 2 — Hidden Files',  val:'FLAG{d0t_f1l3s_ar3nt_s3cr3t}'},
+    flag3:{name:'Flag 3 — Weak Web Login',val:'FLAG{b4s1c_4uth_n0t_s3cur3}'}
+  };
+  let captured = JSON.parse(localStorage.getItem('ab_flags_v1')||'[]');
+
+  const NET = {
+    '10.10.10.1':{name:'gateway.sim', os:'Linux gateway', ping:true, ports:{}},
+    '10.10.10.3':{name:'metasploitable-sim', os:'Linux 2.6.x', ping:true,
+      ports:{'21/tcp':'FTP — vsftpd 2.3.4 (sim)','22/tcp':'SSH — OpenSSH 4.7p1 (sim)','80/tcp':'HTTP — Apache 2.2.8 (sim)'},
+      ftp:{anon:true, files:{
+        'flag1.txt':'FLAG{4n0n_ftP_3asy_r1d3}',
+        'notes.txt':'TODO: prod password is the same as my username... oops\nalso dropped an old hash in my home dir: hash.txt'
+      }},
+      ssh:{user:'msfadmin', pass:'msfadmin', files:{
+        'hash.txt':'admin:$1$SIM$8f4b0e3a9d2c1b7e6f5a',
+        '.flag2.txt':'FLAG{d0t_f1l3s_ar3nt_s3cr3t}'
+      }}},
+    '10.10.10.5':{name:'web-sim', os:'nginx 1.18', ping:true,
+      ports:{'80/tcp':'HTTP — nginx (sim)'},
+      http:{'/':'<h1>Welcome to SIM-CORP</h1>\n<p>Employees: use /admin</p>\n<!-- TODO: staging creds are admin + a rockyou-tier password... remove before prod! -->',
+            '/admin':{auth:true}},
+      basic:{user:'admin', pass:'password123'},
+      adminPage:'<h1>SIM-CORP Admin Panel</h1>\n<p>flag3.txt: FLAG{b4s1c_4uth_n0t_s3cur3}</p>'}
+  };
+
+  function print(text, cls){
+    const d=document.createElement('div');
+    if(cls) d.className=cls;
+    d.textContent=text;
+    term.appendChild(d);
+    term.scrollTop=term.scrollHeight;
+    if(text && text.indexOf) capture(text);
+  }
+  function capture(text){
+    const m=text.match(/FLAG\{[^}]+\}/g);
+    if(!m) return;
+    m.forEach(v=>{
+      for(const k in FLAGS){
+        if(FLAGS[k].val===v && !captured.includes(v)){
+          captured.push(v);
+          localStorage.setItem('ab_flags_v1', JSON.stringify(captured));
+          print('🚩 Flag captured! ('+captured.length+'/3) — '+FLAGS[k].name,'ok');
+          updateScore(); renderFlags();
+        }
+      }
+    });
+  }
+  function updateScore(){ scoreEl.textContent = captured.length; }
+  function renderFlags(){
+    flagsEl.innerHTML='';
+    for(const k in FLAGS){
+      const got = captured.includes(FLAGS[k].val);
+      const d=document.createElement('div');
+      d.className='flagcard'+(got?' captured':'');
+      d.textContent = (got?'✅ ':'⬜ ') + FLAGS[k].name + (got?'  →  '+FLAGS[k].val : '  →  not captured yet');
+      flagsEl.appendChild(d);
+    }
+    const b=document.createElement('button');
+    b.className='ab-reset'; b.textContent='↺ Reset progress';
+    b.onclick=()=>{ captured=[]; localStorage.setItem('ab_flags_v1','[]'); foundHash=false; updateScore(); renderFlags(); print('Progress reset.','warn'); };
+    flagsEl.appendChild(b);
+  }
+  function renderMap(){
+    mapEl.innerHTML='';
+    if(discovered.size===0){
+      mapEl.innerHTML='<p class="ab-note">No hosts discovered yet. Run: <code>nmap -sn 10.10.10.0/24</code></p>';
+      return;
+    }
+    let h='<h4 style="color:#5eb1ff;">Discovered hosts ('+discovered.size+')</h4>';
+    discovered.forEach(ip=>{
+      const t=NET[ip];
+      const ports = t.scanned ? Object.keys(t.ports).join(', ') : 'not scanned yet';
+      h+='<p class="ab-note"><b>'+ip+'</b> — '+(t?t.name:'?')+' · '+(t?t.os:'')+' · ports: '+ports+'</p>';
+    });
+    mapEl.innerHTML=h;
+  }
+  function updatePrompt(){
+    if(!session){ promptEl.textContent='root@kali:~#'; }
+    else if(session.type==='ftp'){ promptEl.textContent='ftp>'; }
+    else { promptEl.textContent=session.user+'@'+NET[session.ip].name.split('-')[0]+':~$'; }
+  }
+  function busyFor(ms, line){
+    busy=true;
+    if(line) print(line,'cmd-echo');
+    const dots=document.createElement('div');
+    dots.textContent='...'; term.appendChild(dots);
+    return new Promise(res=>setTimeout(()=>{ dots.remove(); busy=false; res(); }, ms));
+  }
+
+  /* --- Wireshark simulation --- */
+  const PKTS = [
+    {s:'192.168.1.14',d:'10.10.10.99',p:'TCP', i:'60500 → 443 [SYN] Seq=0 Win=64240', dt:'Transmission Control Protocol\nSrc Port: 60500, Dst Port: 443\nSequence Number: 0\nSyn: 1\nWindow: 64240 (simulated)'},
+    {s:'10.10.10.99',d:'10.10.10.1',p:'ARP', i:'Who has 10.10.10.1? Tell 10.10.10.99', dt:'Address Resolution Protocol\nOpcode: request (1)\nSender IP: 10.10.10.99\nTarget IP: 10.10.10.1'},
+    {s:'10.10.10.99',d:'1.1.1.1',p:'DNS', i:'Standard query 0x'+Math.floor(Math.random()*9999).toString(16)+' A simcorp.local', dt:'Domain Name System (query)\nName: simcorp.local\nType: A (host address)\n[Simulated — no real lookup happened]'},
+    {s:'10.10.10.99',d:'104.21.6.9',p:'TLSv1.3', i:'Application Data', dt:'Transport Layer Security\nContent Type: Application Data (23)\nVersion: TLS 1.3\n[Encrypted — simulated]'},
+    {s:'224.0.0.251',d:'224.0.0.251',p:'MDNS', i:'Standard query 0x0000 PTR _services._dns-sd', dt:'Multicast DNS\n[Simulated local discovery noise]'}
+  ];
+  function addPacket(extra){
+    const p = extra || PKTS[Math.floor(Math.random()*PKTS.length)];
+    pktTime += 0.4 + Math.random()*1.5;
+    const tr=document.createElement('tr');
+    const t=pktTime.toFixed(6);
+    tr.innerHTML='<td>'+t+'</td><td>'+p.s+'</td><td>'+p.d+'</td><td>'+p.p+'</td><td>'+p.i+'</td>';
+    tr.dataset.search=(p.s+' '+p.d+' '+p.p+' '+p.i).toLowerCase();
+    tr.dataset.detail=p.dt+'\n[Frame '+pktId+' — 100% simulated packet]';
+    tr.addEventListener('click', ()=>{ wsDetail.textContent=tr.dataset.detail; });
+    wsBody.appendChild(tr);
+    pktId++;
+    if(wsBody.children.length>150) wsBody.removeChild(wsBody.firstChild);
+    applyFilter();
+  }
+  function applyFilter(){
+    const q=wsFilter.value.trim().toLowerCase();
+    [...wsBody.children].forEach(tr=>{
+      tr.style.display = (!q || tr.dataset.search.includes(q)) ? '' : 'none';
+    });
+  }
+  wsFilter.addEventListener('input', applyFilter);
+  function ftpPackets(ip, what){
+    addPacket({s:'10.10.10.99',d:ip,p:'FTP',i:'Request: '+what,dt:'File Transfer Protocol\nRequest: '+what+'\n⚠ FTP sends EVERYTHING in cleartext — that is why you can read it here (simulated).'});
+    addPacket({s:ip,d:'10.10.10.99',p:'FTP',i:'Response: 226 Transfer complete',dt:'File Transfer Protocol\nResponse: 226 Transfer complete (simulated)'});
+  }
+
+  /* --- boot --- */
+  const BOOT_LINES = [
+    '[    0.000000] Booting Kali GNU/Linux Rolling — SIMULATED…',
+    '[  OK  ] Mounted virtual /dev/sim0 (nothing here is real).',
+    '[  OK  ] Started Simulated Network Service — outbound packets: BLOCKED.',
+    '[  OK  ] Started wireshark-sim, nmap-sim, hydra-sim, john-sim.',
+    '[  OK  ] Reachable network: 10.10.10.0/24 (3 virtual targets loaded).',
+    '',
+    'kali-sim login: root (automatic)',
+    'Last login: today — somewhere inside your browser tab.',
+    '',
+    '⚠ This attack box is a SIMULATION running 100% inside this page.',
+    '  No packets leave your browser. Every target is fictional.',
+    '  Type "help" to see your tools. Good hunting! 🐉'
+  ];
+  function boot(){
+    booted=true;
+    bootEl.classList.add('active');
+    let i=0;
+    const iv=setInterval(()=>{
+      if(i>=BOOT_LINES.length){
+        clearInterval(iv);
+        setTimeout(()=>{
+          bootEl.classList.remove('active');
+          termPane.classList.add('active');
+          input.focus();
+        }, 500);
+        return;
+      }
+      bootEl.textContent += BOOT_LINES[i]+'\n';
+      i++;
+    }, 170);
+  }
+
+  /* --- open / close --- */
+  function openVM(){
+    if(isOpen) return;
+    isOpen=true;
+    vm.classList.add('open');
+    document.body.style.overflow='hidden';
+    updateScore(); renderFlags(); renderMap();
+    if(!booted) boot();
+    if(!wsTimer) wsTimer=setInterval(()=>addPacket(), 700);
+    setTimeout(()=>input.focus(), 600);
+  }
+  function closeVM(){
+    if(!isOpen) return;
+    isOpen=false;
+    vm.classList.remove('open');
+    document.body.style.overflow='';
+    clearInterval(wsTimer); wsTimer=null;
+  }
+  document.getElementById('abLaunch').addEventListener('click', openVM);
+  document.getElementById('abClose').addEventListener('click', closeVM);
+  vm.addEventListener('click', e=>{ if(e.target===vm) closeVM(); });
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape' && isOpen && !document.getElementById('terminal').classList.contains('open')) closeVM();
+  });
+
+  /* --- tabs --- */
+  document.querySelectorAll('.ab-tab').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      document.querySelectorAll('.ab-tab').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.ab-pane').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      const pane = t.dataset.pane==='term' ? termPane : document.getElementById('ab'+t.dataset.pane.charAt(0).toUpperCase()+t.dataset.pane.slice(1)+'Pane');
+      if(pane) pane.classList.add('active');
+      if(t.dataset.pane==='map') renderMap();
+      if(t.dataset.pane==='flags') renderFlags();
+    });
+  });
+
+  /* --- animated sequences --- */
+  function seq(steps){
+    busy=true;
+    let chain=Promise.resolve();
+    steps.forEach(s=>{ chain=chain.then(()=>new Promise(r=>setTimeout(()=>{ s(); term.scrollTop=term.scrollHeight; r(); }, s.d||250))); });
+    chain.then(()=>{ busy=false; input.focus(); });
+  }
+
+  /* --- command processing --- */
+  async function run(raw){
+    const c=raw.trim(); if(!c) return;
+    if(busy) return;
+
+    /* login flows */
+    if(awaiting==='ftpuser'){
+      awaiting=null;
+      if(c==='anonymous'||c==='ftp'||c==='anon'){
+        session={type:'ftp', ip:pending.ip};
+        print('230 Login successful (sim). Guest access granted.','ok');
+        print('Remote directory: /pub  — try "ls"');
+      } else { print('530 Login incorrect (only anonymous allowed on this sim).','err'); session=null; }
+      updatePrompt(); return;
+    }
+    if(awaiting==='sshpass'){
+      awaiting=null;
+      const t=NET[pending.ip];
+      if(c===t.ssh.pass){
+        session={type:'ssh', ip:pending.ip, user:pending.user};
+        print('Welcome to '+t.name+' (simulated Ubuntu-ish box).','ok');
+        print('Tip: "ls -a" shows hidden files. "exit" to disconnect.');
+      } else {
+        print('Permission denied, please try again.','err');
+      }
+      updatePrompt(); return;
+    }
+
+    print(promptEl.textContent+' '+c, 'cmd-echo');
+    const parts=c.split(/\s+/);
+    const cmd=parts[0].toLowerCase();
+
+    /* inside ftp session */
+    if(session && session.type==='ftp'){
+      if(cmd==='ls'){
+        const files=NET[session.ip].ftp.files;
+        Object.keys(files).forEach(f=>print(f));
+        ftpPackets(session.ip,'LIST'); return;
+      }
+      if(cmd==='cat'||cmd==='get'){
+        const f=parts[1];
+        const files=NET[session.ip].ftp.files;
+        if(f && files[f]){ ftpPackets(session.ip, (cmd==='get'?'RETR ':'RETR ')+f); print(files[f],'flagout'); }
+        else print((f? f+': file not found in this sim.' : 'usage: cat <file>'),'err');
+        return;
+      }
+      if(cmd==='bye'||cmd==='exit'||cmd==='quit'){
+        session=null; updatePrompt(); print('221 Goodbye (sim).','ok'); return;
+      }
+      if(cmd==='clear'){ term.innerHTML=''; return; }
+      print('ftp: '+cmd+': not available in this sim — try ls / cat / get / bye','err'); return;
+    }
+
+    /* inside ssh session */
+    if(session && session.type==='ssh'){
+      const files=NET[session.ip].ssh.files;
+      if(cmd==='ls'){
+        const all=parts.includes('-a');
+        Object.keys(files).forEach(f=>{ if(all||!f.startsWith('.')) print(f); });
+        return;
+      }
+      if(cmd==='cat'){
+        const f=parts[1];
+        if(f && files[f]){
+          if(f==='hash.txt') foundHash=true;
+          print(files[f],'flagout');
+        } else print((f? f+': No such file or directory (sim)':'usage: cat <file>'),'err');
+        return;
+      }
+      if(cmd==='exit'||cmd==='logout'){ session=null; updatePrompt(); print('Connection closed (sim).','ok'); return; }
+      if(cmd==='clear'){ term.innerHTML=''; return; }
+      if(['nmap','ping','hydra','john','wireshark','help','flags','ifconfig','whoami'].includes(cmd)) { /* fall through to local tools */ }
+      else { print(cmd+': command not found on remote sim — try ls / cat / exit','err'); return; }
+    }
+
+    /* local tools */
+    switch(cmd){
+      case 'help':
+        print('Available tools (all simulated):','ok');
+        print('  nmap -sn 10.10.10.0/24        discover live hosts');
+        print('  nmap <ip>                     port-scan a host');
+        print('  ping <ip>                     check connectivity');
+        print('  ftp <ip>                      anonymous FTP client');
+        print('  ssh <user>@<ip>               SSH client');
+        print('  curl [-u user:pass] <url>     fetch a web page (sim)');
+        print('  hydra -l <user> -P rockyou.txt <target>   brute-force logins');
+        print('  john <hashfile>               crack a password hash');
+        print('  wireshark                     open the packet sniffer');
+        print('  flags                         show captured flags');
+        print('  clear / exit                  clear screen / disconnect');
+        print('  Hint: open the 📓 Notes tab for the mission walkthrough.');
+        return;
+      case 'clear': term.innerHTML=''; return;
+      case 'whoami': print('root — but only inside this simulated box.'); return;
+      case 'flags':
+        if(captured.length===0) print('No flags captured yet. 🚩','warn');
+        else captured.forEach(v=>print('🚩 '+v,'flagout'));
+        return;
+      case 'ifconfig':
+        print('eth0: inet 10.10.10.99  netmask 255.255.255.0  (sim)\nlo:   inet 127.0.0.1');
+        return;
+      case 'wireshark':
+        document.querySelector('.ab-tab[data-pane="ws"]').click();
+        print('Wireshark-sim opened in the 🦈 tab.','ok'); return;
+      case 'ping': {
+        const ip=parts.find(p=>/^\d+\.\d+\.\d+\.\d+$/.test(p));
+        if(!ip){ print('usage: ping <ip>','err'); return; }
+        await busyFor(900,'PING '+ip+' (sim) 56(84) bytes of data.');
+        const t=NET[ip];
+        if(t&&t.ping) for(let i=0;i<3;i++) print('64 bytes from '+ip+': icmp_seq='+(i+1)+' ttl=64 time='+(0.2+Math.random()*0.5).toFixed(1)+' ms (simulated)');
+        else print('Request timed out — host unreachable (sim).','err');
+        return;
+      }
+      case 'nmap': {
+        const target=parts.find(p=>/^\d+\.\d+\.\d+\.(\d+|0\/24)$/.test(p));
+        if(!target){ print('usage: nmap [-sn] <ip|cidr>','err'); return; }
+        if(target.endsWith('0/24')){
+          await busyFor(1100,'Starting Nmap 7.94-sim ( https://nothing-real.here )');
+          print('Nmap scan report for 10.10.10.0/24 — 3 hosts up (sim):','ok');
+          ['10.10.10.1','10.10.10.3','10.10.10.5'].forEach(ip=>{ discovered.add(ip); print('  '+ip+'  ('+NET[ip].name+')'); });
+          print('Nmap done — 100% simulated.','ok'); renderMap(); return;
+        }
+        const t=NET[target];
+        await busyFor(1200,'Starting Nmap 7.94-sim against '+target);
+        if(!t||!t.ping){ print('Note: Host seems down. (sim)','err'); return; }
+        discovered.add(target); t.scanned=true;
+        print('PORT      STATE  SERVICE','ok');
+        Object.keys(t.ports).forEach(p=>print(p+'    open   '+t.ports[p]));
+        print('OS guess: '+t.os+' — Nmap done (sim).','ok'); renderMap(); return;
+      }
+      case 'ftp': {
+        const ip=parts.find(p=>/^\d+\.\d+\.\d+\.\d+$/.test(p));
+        const t=NET[ip];
+        if(!t||!t.ftp){ print('ftp: connect: no FTP service on that host (sim)','err'); return; }
+        print('Connected to '+ip+' (simulated vsftpd).');
+        print('220 Welcome — name (anonymous):','warn');
+        awaiting='ftpuser'; pending={ip}; updatePrompt(); return;
+      }
+      case 'ssh': {
+        let user='root', ip=null;
+        const m=parts.find(p=>p.includes('@'));
+        if(m){ [user,ip]=m.split('@'); } else ip=parts.find(p=>/^\d+\.\d+\.\d+\.\d+$/.test(p));
+        const t=NET[ip];
+        if(!t||!t.ssh){ print('ssh: connect to host — no SSH service or host unknown (sim)','err'); return; }
+        if(user!==t.ssh.user){ print('ssh: user "'+user+'" does not exist on '+t.name+' (sim). Hint: check notes.txt on the FTP share.','err'); return; }
+        print(user+'@'+ip+"'s password:",'warn');
+        awaiting='sshpass'; pending={ip,user}; updatePrompt(); return;
+      }
+      case 'curl': {
+        let url=null, creds=null;
+        for(let i=1;i<parts.length;i++){
+          if(parts[i]==='-u') creds=parts[i+1];
+          else if(parts[i].startsWith('http')||/^\d+\.\d+\.\d+\.\d+/.test(parts[i])) url=parts[i];
+        }
+        if(!url){ print('usage: curl [-u user:pass] http://<ip>[path]','err'); return; }
+        const host=url.replace(/^https?:\/\//,'').split('/')[0];
+        const path='/'+(url.replace(/^https?:\/\//,'').split('/').slice(1).join('/')||'');
+        const t=NET[host];
+        await busyFor(500,'curl (sim) → '+url);
+        if(!t||!t.http){ print('curl: (7) Failed to connect — no web service there (sim)','err'); return; }
+        if(path==='/'){ print(t.http['/']); return; }
+        if(path==='/admin'){
+          if(creds){
+            const [u,p]=creds.split(':');
+            if(u===t.basic.user && p===t.basic.pass){ print(t.adminPage,'flagout'); }
+            else print('HTTP/1.1 401 Unauthorized (sim) — wrong creds for Basic Auth','err');
+          } else {
+            print('HTTP/1.1 401 Unauthorized (sim)','err');
+            print('WWW-Authenticate: Basic realm="SIM-CORP"');
+            print('Hint: hydra -l admin -P rockyou.txt http://'+host+'/admin');
+          }
+          return;
+        }
+        print('HTTP/1.1 404 Not Found (sim)','err'); return;
+      }
+      case 'hydra': {
+        const li=parts.indexOf('-l'), Pi=parts.indexOf('-P');
+        const user=li>-1?parts[li+1]:null, list=Pi>-1?parts[Pi+1]:null;
+        const target=parts.find(p=>/^(ssh|http):\/\//.test(p)) || parts.find(p=>/^\d+\.\d+\.\d+\.\d+$/.test(p));
+        if(!user||!list||!target){ print('usage: hydra -l <user> -P rockyou.txt ssh://<ip>  |  http://<ip>/admin','err'); return; }
+        if(!list.toLowerCase().includes('rockyou')){ print('hydra: wordlist "'+list+'" not found in sim — use rockyou.txt','err'); return; }
+        const isSSH=target.startsWith('ssh://');
+        const ip=(target.split('//')[1]||target).split('/')[0];
+        const t=NET[ip];
+        await busyFor(1300,'[ATTEMPT] hydra-sim → '+target+' (login: '+user+', ~14k lines of rockyou.txt simulated)');
+        const words=['123456','password','qwerty','letmein','dragon','monkey','football'];
+        words.forEach((w,i)=>print('  [sim attempt '+(i+1)+'] login: '+user+'  pass: '+w));
+        if(t && t.ssh && isSSH && user===t.ssh.user){
+          print('  [sim attempt 7] login: '+user+'  pass: '+t.ssh.pass+'   ← VALID!','ok');
+          print('1 valid password found: '+user+':'+t.ssh.pass,'ok');
+          print('Now log in: ssh '+user+'@'+ip);
+        } else if(t && t.basic && !isSSH){
+          print('  [sim attempt 7] login: '+user+'  pass: '+t.basic.pass+'   ← VALID!','ok');
+          print('1 valid password found: '+user+':'+t.basic.pass,'ok');
+          print('Now fetch it: curl -u '+user+':'+t.basic.pass+' http://'+ip+'/admin');
+        } else {
+          print('hydra-sim finished: 0 valid passwords found for that target/user (sim).','err');
+        }
+        return;
+      }
+      case 'john': {
+        const f=parts[1];
+        if(!f||f!=='hash.txt'){ print('john: '+ (f||'?') +': No such file — find hash.txt on a target first (cat it via ssh).','err'); return; }
+        if(!foundHash){ print('john: hash.txt not downloaded yet. Log in with ssh and "cat hash.txt" first.','err'); return; }
+        seq([
+          ()=>print('Loaded 1 password hash (simulated FreeBSD MD5)','cmd-echo'),
+          ()=>print('Cracking… wordlist mode (rockyou.txt, simulated)','cmd-echo'),
+          ()=>print('buttercup        (?)','ok'),
+          ()=>print('1 password hash cracked in 3.2s (sim).','ok'),
+          ()=>print('Fun fact: it was NOT the real password anywhere — this whole box lives in your browser. 😏','warn')
+        ]);
+        return;
+      }
+      case 'exit':
+        print('Use the ✕ button or Esc to close the Attack Box (your session stays saved).','warn');
+        return;
+      default:
+        print('bash: '+cmd+': command not found — type "help"','err');
+    }
+  }
+
+  input.addEventListener('keydown', e=>{
+    if(e.key==='Enter'){
+      const v=input.value;
+      input.value='';
+      run(v);
+    }
+  });
+
+  return {open:openVM, close:closeVM};
+})();
 (function(){
   let running=false, rafId=null;
   const hint = document.getElementById('matrixHint');
