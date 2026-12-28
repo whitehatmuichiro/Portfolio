@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brandon — Cybersecurity Portfolio</title>
+<meta name="description" content="Brandon — Computer Science (Cybersecurity) student, TryHackMe THM.F15SH, Python developer, lifelong learner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Base ===== */
+* { margin:0; padding:0; box-sizing:border-box; }
+:root{
+  --bg-top:#070208;
+  --bg-bottom:#22030a;
+  --accent:#ff5d8f;
+  --accent-2:#ff9db8;
+  --accent-dim:rgba(255,93,143,.18);
+  --text:#f5ecef;
+  --muted:#c39aa6;
+  --card:rgba(38,7,16,.62);
+  --card-border:rgba(255,93,143,.14);
+  --mono:'JetBrains Mono',monospace;
+}
+html{ scroll-behavior:smooth; }
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--text);
+  line-height:1.7;
+  background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bottom) 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+::selection{ background:var(--accent); color:#1a020a; }
+#particles{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+/* ===== Scroll progress ===== */
+#progress{
+  position:sticky; top:0; height:4px; z-index:1200;
+  background:transparent;
+}
+#progress-bar{
+  height:100%; width:0%;
+  background:linear-gradient(90deg,#c9184a,var(--accent),#ffb3c8);
+  box-shadow:0 0 12px rgba(255,93,143,.8);
+  transition:width .08s linear;
+}
+
+/* ===== Nav ===== */
+nav{
+  position:sticky; top:0; z-index:1100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:.9rem 3rem;
+  background:rgba(7,2,8,.78);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--card-border);
+}
+.logo{
+  font-family:var(--mono);
+  font-size:1.15rem; font-weight:700; color:var(--accent);
+  cursor:pointer; user-select:none; transition:transform .2s;
+}
+.logo:hover{ transform:scale(1.08); }
+nav ul{ display:flex; list-style:none; gap:1.6rem; flex-wrap:wrap; }
+nav a{
+  color:var(--muted); text-decoration:none; font-size:.92rem;
+  font-weight:500; transition:color .25s; position:relative; padding:.2rem 0;
+}
+nav a::after{
+  content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px;
+  background:var(--accent); transition:width .3s; border-radius:2px;
+}
+nav a:hover, nav a.active{ color:var(--text); }
+nav a:hover::after, nav a.active::after{ width:100%; }
+#hamburger{ display:none; background:none; border:none; color:var(--accent); font-size:1.5rem; cursor:pointer; }
+
+/* ===== Hero ===== */
+.hero{
+  min-height:92vh;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding:5rem 2rem 2rem; position:relative; z-index:2;
+}
+.hero .eyebrow{
+  font-family:var(--mono); color:var(--accent); font-size:.95rem;
+  letter-spacing:1px; margin-bottom:1rem; opacity:0;
+  animation:fadeUp .8s ease forwards .1s;
+}
+.hero h1{
+  font-size:3.6rem; line-height:1.15; margin-bottom:1.1rem; opacity:0;
+  animation:fadeUp .8s ease forwards .25s;
+}
+.hero h1 .highlight{
+  background:linear-gradient(90deg,#ff7b7b,var(--accent),#c9184a);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.typeline{
+  font-family:var(--mono); font-size:1.25rem; color:var(--accent-2);
+  min-height:2rem; margin-bottom:1rem; opacity:0;
+  animation:fadeUp .8s ease forwards .4s;
+}
+.typeline .cursor{
+  display:inline-block; width:.6em; color:var(--accent);
+  animation:blink 1s steps(1) infinite;
+}
+@keyframes blink{ 50%{opacity:0;} }
+.languages{
+  color:var(--muted); margin-bottom:2.2rem; font-size:1rem; opacity:0;
+  animation:fadeUp .8s ease forwards .55s;
+}
+.hero-cta{ display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; opacity:0; animation:fadeUp .8s ease forwards .7s; }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+
+.btn{
+  padding:.85rem 2.1rem;
+  background:linear-gradient(135deg,#c9184a,#ff5d8f);
+  color:#fff; text-decoration:none; border-radius:10px; font-weight:600;
+  transition:transform .25s, box-shadow .25s;
+  box-shadow:0 0 18px rgba(255,93,143,.35);
+  border:none; font-size:1rem; cursor:pointer;
+}
+.btn:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(255,93,143,.5); }
+.btn.ghost{
+  background:transparent; border:1px solid var(--card-border); color:var(--accent-2);
+}
+.btn.ghost:hover{ border-color:var(--accent); }
+
+/* ===== Stats bar ===== */
+.stats{
+  display:flex; gap:2.5rem; justify-content:center; flex-wrap:wrap;
+  margin:-2.5rem auto 3rem; max-width:900px; position:relative; z-index:3;
+  padding:0 2rem;
+}
+.stat{
+  background:var(--card); border:1px solid var(--card-border);
+  border-radius:14px; padding:1.3rem 2.4rem; text-align:center;
+  backdrop-filter:blur(8px); min-width:140px;
+  transition:transform .3s, box-shadow .3s;
+}
+.stat:hover{ transform:translateY(-6px); box-shadow:0 10px 28px rgba(201,24,74,.35); }
+.stat b{
+  display:block; font-size:2.1rem; color:var(--accent);
+  font-family:var(--mono); font-weight:600;
+}
+
+/* ===== Sections ===== */
+.section{ padding:4rem 3rem; max-width:1150px; margin:0 auto; position:relative; z-index:2; }
+.alt-bg{ background:rgba(24,3,10,.35); border-radius:20px; margin:2rem auto; backdrop-filter:blur(5px); }
+.section h2{
+  font-size:2rem; margin-bottom:2rem; color:var(--accent); text-align:center;
+}
+.section h2::after{
+  content:''; display:block; width:64px; height:3px; margin:.6rem auto 0;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent); border-radius:2px;
+}
+.section h3{ font-size:1.35rem; margin:2rem 0 1rem; color:var(--accent-2); }
+
+.reveal{ opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.visible{ opacity:1; transform:translateY(0); }
+
+.content-card{
+  background:var(--card); padding:2rem; border-radius:14px;
+  box-shadow:0 4px 20px rgba(0,0,0,.35);
+  border:1px solid var(--card-border); backdrop-filter:blur(6px);
+}
+.content-card.center{ text-align:center; }
+.content-card p{ margin-bottom:1rem; font-size:1.05rem; }
+
+/* ===== Tilt cards ===== */
+.tilt{ transition:transform .15s ease-out, background .3s, box-shadow .3s; will-change:transform; }
+
+.skills-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:1rem; margin:1.5rem 0;
+}
+.skill-card{
+  background:var(--card); padding:1.2rem; border-radius:12px; text-align:center;
+  border:1px solid var(--card-border); text-decoration:none; color:var(--text);
+  display:block; position:relative; overflow:hidden;
+}
+.skill-card::before{
+  content:''; position:absolute; top:0; left:-80%; width:60%; height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.12),transparent);
+  transform:skewX(-20deg); transition:left .5s;
+}
+.skill-card:hover::before{ left:130%; }
+.skill-card:hover{ background:rgba(60,10,22,.75); box-shadow:0 8px 22px rgba(201,24,74,.3); }
+.card-sub{ display:block; font-size:.75rem; color:var(--accent); margin-top:.5rem; }
+
+.cert-list{ list-style:none; margin-top:1rem; }
+.cert-list li{ padding:.6rem 0; border-bottom:1px solid rgba(255,93,143,.1); }
+.cert-list a{ font-weight:600; }
+
+/* ===== Achievements ===== */
+.achievements-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+  gap:1.2rem; margin-top:1.5rem;
+}
+.achievement-card{
+  background:var(--card); padding:1.4rem; border-radius:12px;
+  border:1px solid var(--card-border); border-left:3px solid var(--accent);
+  transition:transform .3s, box-shadow .3s;
+}
+.achievement-card:hover{ transform:translateY(-6px) scale(1.02); box-shadow:0 10px 26px rgba(201,24,74,.3); }
+.achievement-card.gold{ border-left-color:#ffd700; }
+.achievement-card.silver{ border-left-color:#c0c0c0; }
+.medal{ font-size:1.5rem; margin-bottom:.4rem; display:inline-block; }
+.achievement-card h4{ margin-bottom:.3rem; font-size:1.02rem; }
+.achievement-card p{ color:var(--muted); font-size:.9rem; }
+
+/* ===== Leadership ===== */
+.leadership-list{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1rem; margin-top:1.5rem;
+}
+.leadership-card{
+  background:var(--card); padding:1.3rem; border-radius:12px;
+  border:1px solid var(--card-border); border-left:3px solid var(--accent);
+}
+.leadership-note{ margin-top:2rem; text-align:center; color:var(--muted); font-style:italic; }
+
+/* ===== Learning ===== */
+.intro{ text-align:center; max-width:800px; margin:0 auto 2rem; }
+.learning-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem;
+}
+.learning-category{
+  background:var(--card); padding:1.5rem; border-radius:14px;
+  border:1px solid var(--card-border);
+}
+.learning-category h4{ margin-bottom:1rem; color:var(--accent); }
+.learning-category ul{ list-style:none; }
+.learning-category li{ padding:.4rem 0; border-bottom:1px solid rgba(255,93,143,.08); }
+
+/* ===== ID Card ===== */
+.lanyard-section{ display:flex; justify-content:center; padding:2.5rem 2rem 3.5rem; perspective:1200px; }
+.id-card-wrapper{ position:relative; display:inline-block; cursor:grab; user-select:none; }
+.id-card-wrapper:active{ cursor:grabbing; }
+.lanyard{ position:absolute; top:-72px; left:50%; transform:translateX(-50%); z-index:10; }
+.lanyard .l-strap{
+  width:12px; height:64px; border-radius:6px 6px 0 0;
+  background:linear-gradient(180deg,#ff4d6d,#c9184a);
+  overflow:hidden;
+}
+.lanyard .l-clip{ position:absolute; top:58px; left:50%; transform:translateX(-50%); }
+.l-clip .clip-top{ width:26px; height:14px; background:linear-gradient(180deg,#888,#bbb); border-radius:3px 3px 0 0; }
+.l-clip .clip-body{ width:22px; height:18px; background:linear-gradient(180deg,#777,#999); border-radius:0 0 4px 4px; }
+.id-card{
+  width:262px; height:356px;
+  background:linear-gradient(135deg,#ff4d6d,#c9184a);
+  border-radius:18px; position:relative; overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,.35), 0 0 22px rgba(255,77,109,.45);
+  transform-style:preserve-3d;
+  transition:transform .12s ease-out, box-shadow .3s;
+  animation:swing 6s ease-in-out infinite;
+}
+@keyframes swing{ 0%,100%{transform:rotate(-2deg);} 50%{transform:rotate(2deg) translateY(-6px);} }
+.id-card.dragging{ animation:none; }
+.id-card:hover{ box-shadow:0 14px 32px rgba(0,0,0,.45), 0 0 38px rgba(255,77,109,.7); }
+.id-shine{
+  position:absolute; inset:0; pointer-events:none; z-index:3; opacity:0;
+  background:radial-gradient(circle at var(--sx,50%) var(--sy,50%), rgba(255,255,255,.35), transparent 45%);
+  transition:opacity .2s;
+}
+.id-card:hover .id-shine{ opacity:1; }
+.id-card-content{ position:relative; z-index:2; height:100%; padding:22px 16px; display:flex; flex-direction:column; align-items:center; }
+.id-photo-frame{
+  width:150px; height:150px; border-radius:12px; overflow:hidden;
+  border:3px solid rgba(255,255,255,.85); box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+.id-photo-frame img{ width:100%; height:100%; object-fit:cover; }
+.id-name{ margin-top:12px; font-size:22px; font-weight:800; color:#fff; text-transform:uppercase; letter-spacing:1px; }
+.id-title{ margin-top:4px; font-size:13px; color:rgba(255,255,255,.85); }
+.id-info{ margin-top:18px; width:100%; display:flex; justify-content:space-between; padding:0 8px; align-items:center; }
+.id-tag{
+  background:rgba(255,255,255,.92); color:#c9184a; padding:6px 12px;
+  border-radius:20px; font-size:11px; font-weight:700; text-transform:uppercase;
+}
+.id-number{ color:rgba(255,255,255,.75); font-size:11px; }
+.id-footer{ margin-top:auto; text-align:center; font-size:12px; color:rgba(255,255,255,.75); }
+.id-hint{
+  text-align:center; color:var(--muted); font-family:var(--mono);
+  font-size:.8rem; margin-top:1rem;
+}
+
+/* ===== Terminal easter egg ===== */
+#terminal{
+  position:fixed; inset:0; z-index:3000; background:rgba(2,0,3,.92);
+  display:none; align-items:center; justify-content:center;
+  backdrop-filter:blur(6px);
+}
+#terminal.open{ display:flex; }
+.terminal-box{
+  width:min(720px,92vw); height:min(460px,80vh);
+  background:#0a0208; border:1px solid var(--accent); border-radius:12px;
+  box-shadow:0 0 40px rgba(255,93,143,.4), 0 20px 60px rgba(0,0,0,.6);
+  display:flex; flex-direction:column; overflow:hidden;
+  font-family:var(--mono);
+}
+.term-head{
+  display:flex; align-items:center; justify-content:space-between;
+  background:#170410; padding:.5rem 1rem; border-bottom:1px solid var(--card-border);
+}
+.term-dots span{ display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; }
+.term-dots span:nth-child(1){ background:#ff5f57; } .term-dots span:nth-child(2){ background:#febc2e; } .term-dots span:nth-child(3){ background:#28c840; }
+.term-title{ color:var(--muted); font-size:.8rem; }
+.term-close{ background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; }
+.term-body{ flex:1; overflow-y:auto; padding:1rem; font-size:.88rem; line-height:1.6; }
+.term-body .cmd{ color:var(--accent-2); }
+.term-body .out{ color:#e8d5db; white-space:pre-wrap; }
+.term-input-row{ display:flex; align-items:center; gap:.5rem; padding:.7rem 1rem; border-top:1px solid var(--card-border); }
+.term-input-row .prompt{ color:#28c840; font-family:var(--mono); }
+#termInput{
+  flex:1; background:transparent; border:none; outline:none;
+  color:var(--text); font-family:var(--mono); font-size:.88rem;
+}
+.matrix-hint{ position:fixed; bottom:14px; right:18px; z-index:1500; font-family:var(--mono); font-size:.72rem; color:rgba(255,157,184,.4); pointer-events:none; }
+
+/* ===== Contact / Footer ===== */
+a{ color:var(--accent); text-decoration:none; transition:color .2s; }
+a:hover{ color:var(--accent-2); }
+.qr-wrap{ display:flex; gap:2.5rem; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:1.5rem; }
+.qr-wrap img{ width:150px; border-radius:12px; border:2px solid var(--card-border); box-shadow:0 8px 24px rgba(0,0,0,.4); }
+footer{
+  text-align:center; padding:2.5rem; color:var(--muted);
+  border-top:1px solid var(--card-border); background:rgba(7,2,8,.6);
+  position:relative; z-index:2; font-size:.95rem;
+}
+#toTop{
+  position:fixed; bottom:26px; left:26px; z-index:1500;
+  width:46px; height:46px; border-radius:50%; border:1px solid var(--card-border);
+  background:rgba(38,7,16,.85); color:var(--accent); font-size:1.2rem;
+  cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s;
+  backdrop-filter:blur(6px);
+}
+#toTop.show{ opacity:1; pointer-events:auto; }
+#toTop:hover{ transform:translateY(-4px); }
+
+/* ===== Responsive ===== */
+@media (max-width:768px){
+  nav{ padding:.8rem 1.2rem; }
+  #hamburger{ display:block; }
+  nav ul{
+    display:none; position:absolute; top:100%; left:0; right:0;
+    background:rgba(7,2,8,.97); flex-direction:column;
+    padding:1.2rem 1.5rem; gap:1rem; border-bottom:1px solid var(--card-border);
+  }
+  nav ul.open{ display:flex; }
+  .hero h1{ font-size:2.3rem; }
+  .section{ padding:3rem 1.4rem; }
+  .stats{ gap:1rem; }
+  .stat{ padding:1rem 1.4rem; min-width:110px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div id="progress"><div id="progress-bar"></div></div>
+
+<nav>
+  <div class="logo" id="logo" title="Click me 5 times...">brandon@sec:~$</div>
+  <button id="hamburger" aria-label="Menu">☰</button>
+  <ul id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#learning">Learning</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header id="home" class="hero">
+  <p class="eyebrow">// Initializing secure connection…</p>
+  <h1>Hi, I'm <span class="highlight">Brandon</span></h1>
+  <div class="typeline"><span id="typed"></span><span class="cursor">▌</span></div>
+  <p class="languages">🌐 English · Chinese · Cantonese · Malay · Japanese · German</p>
+  <div class="hero-cta">
+    <a href="#skills" class="btn">Explore My Skills</a>
+    <a href="#contact" class="btn ghost">Get In Touch</a>
+  </div>
+</header>
+
+<!-- ===== Stats ===== -->
+<div class="stats">
+  <div class="stat reveal"><b data-count="3.65" data-decimals="2">0</b><span>Foundation CGPA</span></div>
+  <div class="stat reveal"><b data-count="6">0</b><span>Languages</span></div>
+  <div class="stat reveal"><b data-count="9">0</b><span>Certifications</span></div>
+  <div class="stat reveal"><b data-count="12" data-suffix="+">0</b><span>Competitions</span></div>
+</div>
+
+<!-- ===== ID Card ===== -->
+<section class="lanyard-section">
+  <div>
+    <div class="id-card-wrapper" id="idCardWrapper">
+      <div class="lanyard">
+        <div class="l-strap"></div>
+        <div class="l-clip"><div class="clip-top"></div><div class="clip-body"></div></div>
+      </div>
+      <div class="id-card" id="idCard">
+        <div class="id-shine"></div>
+        <div class="id-card-content">
+          <div class="id-photo-frame"><img src="brandon-photo.jpg" alt="Brandon's profile photo"></div>
+          <div class="id-name">Brandon</div>
+          <div class="id-title">Cybersecurity Student</div>
+          <div class="id-info">
+            <span class="id-tag">Student</span>
+            <span class="id-number">ID — 2025-011</span>
+          </div>
+          <div class="id-footer"><p>Building a Safer Digital Space 🔐</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="id-hint">← drag my ID card around! →</p>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about" class="section">
+  <h2>About Me</h2>
+  <div class="content-card reveal">
+    <p>I'm an 18-year-old student passionate about <strong>cybersecurity, technology, and continuous learning</strong>. Currently pursuing my Bachelor of Computer Science with a specialisation in Cybersecurity at Quest International University. I believe in learning beyond the classroom — through competitions, certifications, and hands-on practice.</p>
+    <p>I speak <strong>six languages</strong>, lead student clubs, compete internationally, and actively build my technical skills through platforms like TryHackMe and Coursera.</p>
+  </div>
+</section>
+
+<!-- ===== Education ===== -->
+<section id="education" class="section alt-bg">
+  <h2>Education</h2>
+  <div class="content-card reveal">
+    <h3>Quest International University</h3>
+    <p><strong>Bachelor of Computer Science — Cybersecurity</strong><br><em>Faculty of Computing and Engineering</em></p>
+    <h4>Foundation in IT and Computing</h4>
+    <p><strong>CGPA: 3.65</strong> — 2026</p>
+  </div>
+</section>
+
+<!-- ===== Skills ===== -->
+<section id="skills" class="section">
+  <h2>Skills &amp; Certifications</h2>
+
+  <h3>Technical Skills — Click to Explore</h3>
+  <div class="skills-grid">
+    <a href="https://coursera.org/share/1f6fe7aaef591011018c98fcbf012f45" target="_blank" class="skill-card tilt">Python 🐍<span class="card-sub">View Certificates →</span></a>
+    <a href="https://tryhackme.com/p/THM.F1SSH" target="_blank" class="skill-card tilt">Cybersecurity 🔐<span class="card-sub">TryHackMe Profile →</span></a>
+    <div class="skill-card tilt">Linux 🐧<span class="card-sub">Practical Experience</span></div>
+    <div class="skill-card tilt">Git / GitHub 💻<span class="card-sub">This Portfolio</span></div>
+    <a href="https://www.coursera.org/my-learning?myLearningTab=CERTIFICATES" target="_blank" class="skill-card tilt">AI &amp; ML 🤖<span class="card-sub">Coursera Courses →</span></a>
+    <div class="skill-card tilt">Networking 🌐<span class="card-sub">TryHackMe Paths</span></div>
+  </div>
+
+  <h3>Certifications — Click to Verify</h3>
+  <ul class="cert-list reveal">
+    <li>✅ <a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-AASWDJCOPN.pdf" target="_blank"><strong>TryHackMe PreSecurity Path</strong></a> — 2026</li>
+    <li>✅ <a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-4JQ7GAYPAF.pdf" target="_blank"><strong>TryHackMe Downtime Challenge</strong></a> — 2026</li>
+    <li>✅ <a href="https://coursera.org/share/1f6fe7aaef591011018c98fcbf012f45" target="_blank"><strong>Coursera Certified Entry-Level Python Developer</strong></a> — 2026</li>
+    <li>✅ <a href="https://coursera.org/share/c548356122ebd81dd9cbf0011a133aae" target="_blank"><strong>Coursera Cybersecurity Essentials</strong></a> — 2026</li>
+    <li>✅ <a href="https://lablab.ai/ai-hackathons/amd-lablab-ai-academy-challenge/quest" target="_blank"><strong>AMD AI League Hackathon</strong></a> — Participant, 2026</li>
+  </ul>
+</section>
+
+<!-- ===== Achievements ===== -->
+<section id="achievements" class="section alt-bg">
+  <h2>Achievements &amp; Competitions</h2>
+
+  <h3>🌍 International</h3>
+  <div class="achievements-grid">
+    <div class="achievement-card tilt"><span class="medal">🌍</span><h4>International Youth Math Competition</h4><p>Semi-Finalist · 2026</p></div>
+    <div class="achievement-card tilt"><span class="medal">🌍</span><h4>International Computer Science Competition</h4><p>Participant · 2026</p></div>
+    <div class="achievement-card tilt"><span class="medal">🌍</span><h4>International Machine Learning Competition</h4><p>Semi-Finalist · 2026</p></div>
+    <div class="achievement-card tilt"><span class="medal">🌍</span><h4>Global Quantum Mechanics Competition</h4><p>Semi-Finalist · 2026</p></div>
+    <div class="achievement-card tilt"><span class="medal">🌏</span><h4>International Scouts Cultural Exchange</h4><p>Shang · 2025</p></div>
+  </div>
+
+  <h3>🏅 National &amp; Local</h3>
+  <div class="achievements-grid">
+    <div class="achievement-card gold tilt"><span class="medal">🥇</span><h4>Sunway Nationwide Essay Writing</h4><p>Champion · 2024</p></div>
+    <div class="achievement-card gold tilt"><span class="medal">🥇</span><h4>Essay Writing (Malay)</h4><p>Champion · 2024</p></div>
+    <div class="achievement-card silver tilt"><span class="medal">🥈</span><h4>Fung Yi Xin Badminton Tournament</h4><p>2nd Place · 2024</p></div>
+    <div class="achievement-card tilt"><span class="medal">♟️</span><h4>Sunway Charity Chess Tournaments</h4><p>2024, 2025</p></div>
+    <div class="achievement-card tilt"><span class="medal">♟️</span><h4>MSSD Catur (Chess)</h4><p>2023, 2024, 2025</p></div>
+    <div class="achievement-card tilt"><span class="medal">🏃</span><h4>QIU Pharmacy Run</h4><p>2026</p></div>
+  </div>
+</section>
+
+<!-- ===== Leadership ===== -->
+<section id="leadership" class="section">
+  <h2>Leadership &amp; Extracurriculars</h2>
+  <div class="leadership-list">
+    <div class="leadership-card reveal"><h4>President — English Club</h4><p>2025</p></div>
+    <div class="leadership-card reveal"><h4>Deputy President — English Club</h4><p>2024</p></div>
+    <div class="leadership-card reveal"><h4>Secretary — Debate Club</h4><p>2026</p></div>
+    <div class="leadership-card reveal"><h4>Committee Member — Badminton Club</h4><p>2025</p></div>
+  </div>
+  <p class="leadership-note">"Leadership taught me communication, responsibility, teamwork, and how to balance commitments across many areas."</p>
+</section>
+
+<!-- ===== Learning ===== -->
+<section id="learning" class="section alt-bg">
+  <h2>Continuous Learning</h2>
+  <p class="intro">Beyond my degree, I explore diverse fields — click any course to view my verified certificate:</p>
+  <div class="learning-grid">
+    <div class="learning-category reveal">
+      <h4>💻 Tech &amp; AI</h4>
+      <ul>
+        <li><a href="https://coursera.org/share/1f6fe7aaef591011018c98fcbf012f45" target="_blank">Python Data Processing</a></li>
+        <li><a href="https://coursera.org/share/659caec920993dd523d819cec1fa57ae" target="_blank">AI &amp; Decision Making</a></li>
+        <li><a href="https://coursera.org/share/c548356122ebd81dd9cbf0011a133aae" target="_blank">Cybersecurity Essentials</a></li>
+      </ul>
+    </div>
+    <div class="learning-category reveal">
+      <h4>🧠 Cognitive Science</h4>
+      <ul>
+        <li><a href="https://coursera.org/share/e6e08d5aeede8fc9ee884e8f31a3d429" target="_blank">Learning &amp; Memory</a></li>
+        <li><a href="https://coursera.org/share/a4162a81b1c3e7194d942f952d072b1d" target="_blank">Decision Psychology</a></li>
+        <li><a href="https://coursera.org/share/100ea5a23d4fda5417af7394e28730bc" target="_blank">Cognitive Psychology</a></li>
+      </ul>
+    </div>
+    <div class="learning-category reveal">
+      <h4>🤝 Leadership &amp; Diplomacy</h4>
+      <ul>
+        <li><a href="https://coursera.org/share/0cc7ca9cc048d6330c475ba0d5bdf969" target="_blank">Leading as a Leader</a></li>
+        <li><a href="https://coursera.org/share/8b1226017ae777a19fe0ee87eac0fcfb" target="_blank">Global Diplomacy</a></li>
+        <li><a href="https://coursera.org/share/272fca7f95445918786db25ea0dc4070" target="_blank">Policy &amp; Governance</a></li>
+      </ul>
+    </div>
+    <div class="learning-category reveal">
+      <h4>🔬 Science &amp; Health</h4>
+      <ul>
+        <li><a href="https://coursera.org/share/5da4c9320fd0778e46caf9bd8c402424" target="_blank">Human Anatomy</a></li>
+        <li><a href="https://coursera.org/share/74c35c47019dc4b0eb1b20643739bfe8" target="_blank">Pharmacology</a></li>
+        <li><a href="https://coursera.org/share/74c35c47019dc4b0eb1b20643739bfe8" target="_blank">Evidence-Based Medicine</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact" class="section">
+  <h2>Connect With Me</h2>
+  <div class="content-card center reveal">
+    <p><strong>TryHackMe:</strong> <a href="https://tryhackme.com/p/THM.F15SH" target="_blank">THM.F15SH</a> &nbsp;|&nbsp; <strong>GitHub:</strong> <a href="https://github.com/whitehatmuichiro" target="_blank">@whitehatmuichiro</a></p>
+    <p><strong>Coursera Certificates:</strong> <a href="https://www.coursera.org/my-learning?myLearningTab=CERTIFICATES" target="_blank">View All My Certificates →</a></p>
+    <div class="qr-wrap">
+      <img src="ig-qr.png" alt="Instagram QR code">
+      <p style="margin:0; text-align:left;">📱 Scan to reach me on Instagram<br><br>Always open to collaborate, learn,<br>and grow together! 🚀</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Brandon — Built with passion, curiosity, and determination. 🚀</p>
+  <p style="font-family:var(--mono); font-size:.78rem; color:rgba(195,154,166,.5); margin-top:.4rem;">psst… try the Konami code (↑↑↓↓←→←→BA) 🕵️</p>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<!-- ===== Terminal easter egg ===== -->
+<div id="terminal" role="dialog" aria-label="Secret terminal">
+  <div class="terminal-box">
+    <div class="term-head">
+      <div class="term-dots"><span></span><span></span><span></span></div>
+      <span class="term-title">brandon@sec — secret terminal</span>
+      <button class="term-close" id="termClose" aria-label="Close">✕</button>
+    </div>
+    <div class="term-body" id="termBody">
+      <div class="out">Access granted. Welcome, guest.</div>
+      <div class="out">Type <span class="cmd">help</span> to see available commands.</div>
+    </div>
+    <div class="term-input-row">
+      <span class="prompt">guest@sec:~$</span>
+      <input id="termInput" autocomplete="off" spellcheck="false" placeholder="type a command…">
+    </div>
+  </div>
+</div>
+<div class="matrix-hint" id="matrixHint" style="display:none;">MATRIX MODE ACTIVE — press Esc to exit</div>
+
+<script>
+/* ================= Particle network background ================= */
+(function(){
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], mouse = {x:null, y:null};
+  const COUNT = window.innerWidth < 768 ? 40 : 80;
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for(let i=0;i<COUNT;i++){
+    particles.push({
+      x: Math.random()*W, y: Math.random()*H,
+      vx: (Math.random()-.5)*.45, vy: (Math.random()-.5)*.45,
+      r: Math.random()*1.8+.6
+    });
+  }
+  window.addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of particles){
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,93,143,.55)';
+      ctx.fill();
+    }
+    // connect lines
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const a=particles[i], b=particles[j];
+        const d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<120){
+          ctx.strokeStyle=`rgba(255,93,143,${(1-d/120)*.22})`;
+          ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+      // connect to mouse
+      const p=particles[i];
+      if(mouse.x!==null){
+        const d=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+        if(d<160){
+          ctx.strokeStyle=`rgba(255,157,184,${(1-d/160)*.4})`;
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ================= Typewriter ================= */
+(function(){
+  const phrases = [
+    'Computer Science (Cybersecurity) Student',
+    'TryHackMe: THM.F15SH 🔐',
+    'Python Developer 🐍',
+    '6 Languages · Lifelong Learner 🌏',
+    'Breaking things to build them better 🛡️'
+  ];
+  const el = document.getElementById('typed');
+  let pi=0, ci=0, deleting=false;
+  function tick(){
+    const cur = phrases[pi];
+    el.textContent = cur.slice(0, ci);
+    if(!deleting){
+      if(ci < cur.length){ ci++; setTimeout(tick, 55); }
+      else { deleting = true; setTimeout(tick, 1800); }
+    } else {
+      if(ci > 0){ ci--; setTimeout(tick, 28); }
+      else { deleting=false; pi=(pi+1)%phrases.length; setTimeout(tick, 400); }
+    }
+  }
+  tick();
+})();
+
+/* ================= Scroll progress + active nav + toTop ================= */
+(function(){
+  const bar = document.getElementById('progress-bar');
+  const toTop = document.getElementById('toTop');
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  window.addEventListener('scroll', () => {
+    const st = window.scrollY;
+    const dh = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (dh>0 ? st/dh*100 : 0) + '%';
+    toTop.classList.toggle('show', st > 500);
+
+    let current = 'home';
+    sections.forEach(s => {
+      if(st >= s.offsetTop - 140) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+    });
+  }, {passive:true});
+
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+})();
+
+/* ================= Mobile menu ================= */
+(function(){
+  const btn = document.getElementById('hamburger');
+  const ul = document.getElementById('navLinks');
+  btn.addEventListener('click', () => ul.classList.toggle('open'));
+  ul.querySelectorAll('a').forEach(a => a.addEventListener('click', () => ul.classList.remove('open')));
+})();
+
+/* ================= Reveal on scroll + stagger ================= */
+(function(){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i) => {
+    el.style.transitionDelay = (i%4)*80 + 'ms';
+    io.observe(el);
+  });
+})();
+
+/* ================= Tilt on cards ================= */
+document.querySelectorAll('.tilt').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5;
+    const y = (e.clientY - r.top)/r.height - .5;
+    card.style.transform = `perspective(700px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform=''; });
+});
+
+/* ================= Stat counters ================= */
+(function(){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target;
+      const target = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.decimals||'0');
+      const suffix = el.dataset.suffix||'';
+      const dur = 1400, t0 = performance.now();
+      function step(t){
+        const p = Math.min((t-t0)/dur, 1);
+        const eased = 1 - Math.pow(1-p, 3);
+        el.textContent = (target*eased).toFixed(dec) + suffix;
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+})();
+
+/* ================= Draggable + tilting ID card ================= */
+(function(){
+  const wrap = document.getElementById('idCardWrapper');
+  const card = document.getElementById('idCard');
+  if(!wrap || !card) return;
+  let dragging=false, sx=0, sy=0, cx=0, cy=0;
+
+  function start(x,y){ dragging=true; sx=x-cx; sy=y-cy; card.classList.add('dragging'); }
+  function move(x,y){
+    if(dragging){
+      cx=x-sx; cy=y-sy;
+      card.style.transform=`translate(${cx}px,${cy}px) rotate(${cx*.03}deg)`;
+    } else {
+      const r=card.getBoundingClientRect();
+      const nx=(x-r.left)/r.width-.5, ny=(y-r.top)/r.height-.5;
+      card.style.transform=`rotateY(${nx*14}deg) rotateX(${-ny*14}deg)`;
+      card.style.setProperty('--sx', ((x-r.left)/r.width*100)+'%');
+      card.style.setProperty('--sy', ((y-r.top)/r.height*100)+'%');
+    }
+  }
+  function end(){
+    dragging=false; card.classList.remove('dragging');
+    card.style.transform='';
+  }
+  wrap.addEventListener('mousedown', e => { start(e.clientX,e.clientY); e.preventDefault(); });
+  window.addEventListener('mousemove', e => move(e.clientX,e.clientY));
+  window.addEventListener('mouseup', end);
+  wrap.addEventListener('touchstart', e => start(e.touches[0].clientX, e.touches[0].clientY), {passive:true});
+  window.addEventListener('touchmove', e => { if(dragging){ e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY);} }, {passive:false});
+  window.addEventListener('touchend', end);
+})();
+
+/* ================= Secret terminal ================= */
+(function(){
+  const term = document.getElementById('terminal');
+  const body = document.getElementById('termBody');
+  const input = document.getElementById('termInput');
+  const close = document.getElementById('termClose');
+  const logo = document.getElementById('logo');
+  if(!term) return;
+
+  function open(){
+    term.classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(()=>input.focus(), 50);
+    print('brandon@sec — unauthorized access detected… just kidding 😏', 'out');
+  }
+  function shut(){
+    term.classList.remove('open');
+    if(!document.getElementById('matrixHint').style.display || document.getElementById('matrixHint').style.display==='none'){}
+    document.body.style.overflow='';
+  }
+
+  function print(text, cls){
+    const div = document.createElement('div');
+    div.className = cls;
+    div.textContent = text;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  const commands = {
+    help: () => print('Available: help, whoami, skills, achievements, contact, matrix, clear, exit', 'out'),
+    whoami: () => print('Brandon — 18 y/o Computer Science (Cybersecurity) student @ QIU\nTryHackMe: THM.F15SH · Python dev · 6 languages · professional curious person', 'out'),
+    skills: () => print('[+] Python 🐍  [+] Linux 🐧  [+] Git/GitHub 💻  [+] Networking 🌐  [+] Cybersecurity 🔐\n[+] AI & ML 🤖 — all verified on Coursera & TryHackMe', 'out'),
+    achievements: () => print('🏆 Essay Writing Champion x2 (2024)\n🌍 Math / ML / Quantum Mechanics Semi-Finalist (2026)\n♟️ Chess tournaments 2023–2025 · 🏃 QIU Pharmacy Run 2026', 'out'),
+    contact: () => print('GitHub:  github.com/whitehatmuichiro\nTryHackMe: tryhackme.com/p/THM.F15SH\nInstagram: scan the QR in the Contact section 📱', 'out'),
+    clear: () => { body.innerHTML=''; },
+    exit: () => shut(),
+    matrix: () => { shut(); startMatrix(); }
+  };
+
+  input.addEventListener('keydown', e => {
+    if(e.key !== 'Enter') return;
+    const raw = input.value.trim().toLowerCase();
+    input.value='';
+    if(!raw) return;
+    print('guest@sec:~$ ' + raw, 'cmd');
+    if(raw==='sudo rm -rf /'){ print('Nice try. 😄 Permission denied — this portfolio is protected.', 'out'); return; }
+    (commands[raw] || (() => print(`bash: ${raw}: command not found — try "help"`, 'out')))();
+  });
+
+  close.addEventListener('click', shut);
+  term.addEventListener('click', e => { if(e.target===term) shut(); });
+
+  // open: click logo 5x, or Konami code
+  let clicks=0, clickTimer;
+  logo.addEventListener('click', () => {
+    clicks++;
+    clearTimeout(clickTimer);
+    clickTimer=setTimeout(()=>clicks=0, 900);
+    if(clicks>=5){ clicks=0; open(); }
+  });
+
+  const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let ki=0;
+  document.addEventListener('keydown', e => {
+    if(e.key === konami[ki]){
+      ki++;
+      if(ki===konami.length){ ki=0; open(); }
+    } else { ki = (e.key===konami[0]) ? 1 : 0; }
+  });
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && term.classList.contains('open')) shut(); });
+})();
+
+/* ================= Matrix rain mode ================= */
+(function(){
+  let running=false, rafId=null;
+  const hint = document.getElementById('matrixHint');
+  function startMatrix(){
+    if(running) return;
+    running=true;
+    hint.style.display='block';
+    const canvas=document.createElement('canvas');
+    canvas.id='matrixCanvas';
+    canvas.style.cssText='position:fixed;inset:0;z-index:2500;pointer-events:none;';
+    document.body.appendChild(canvas);
+    const ctx=canvas.getContext('2d');
+    canvas.width=innerWidth; canvas.height=innerHeight;
+    const chars='アイウエオカキクケコサシスセソ01<>/{}$#';
+    const fs=16, cols=Math.floor(canvas.width/fs);
+    const drops=Array(cols).fill(0);
+    function draw(){
+      ctx.fillStyle='rgba(5,0,8,.08)';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle='#ff5d8f';
+      ctx.font=fs+'px monospace';
+      drops.forEach((y,i)=>{
+        ctx.fillText(chars[Math.floor(Math.random()*chars.length)], i*fs, y*fs);
+        if(y*fs>canvas.height && Math.random()>.975) drops[i]=0;
+        drops[i]++;
+      });
+      rafId=requestAnimationFrame(draw);
+    }
+    draw();
+  }
+  function stopMatrix(){
+    running=false;
+    hint.style.display='none';
+    if(rafId) cancelAnimationFrame(rafId);
+    const c=document.getElementById('matrixCanvas');
+    if(c) c.remove();
+  }
+  window.startMatrix=startMatrix;
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && running) stopMatrix(); });
+  document.addEventListener('keydown', e => {
+    if(running && e.key==='Escape') return;
+  });
+})();
+</script>
+</body>
+</html>
